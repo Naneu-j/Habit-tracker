@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✦ Magnetic Girl Habit Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-eyebrow">✦ Your Monthly Reset ✦</div>
+    <h1>Become <em>The Best Version of Yourself</em></h1>
+    <div class="header-sub">Why dream · When · You can do</div>
+  </header>
+
+  <!-- MONTH SELECTOR -->
+  <div class="month-bar">
+    <button class="month-btn" id="prevMonth">‹</button>
+    <div class="month-label" id="monthLabel">April 2026</div>
+    <button class="month-btn" id="nextMonth">›</button>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab active" data-tab="tracker">Habit Log</button>
+    <button class="tab" data-tab="mood">Mood Diary</button>
+    <button class="tab" data-tab="analytics">Analytics</button>
+    <button class="tab" data-tab="reflect">Reflection</button>
+  </div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!--  PANEL 1: HABIT TRACKER                   -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="panel active" id="panel-tracker">
+
+    <div class="section-card">
+      <div class="section-title">🌿 Daily Habit Grid</div>
+      <div class="section-sub">TAP TO CHECK · TRACK EVERY DAY</div>
+
+      <div class="grid-wrap">
+        <table class="habit-table" id="habitTable">
+          <thead>
+            <tr id="headerRow">
+              <th class="habit-name-col">Habit</th>
+              <!-- day headers injected by JS -->
+            </tr>
+          </thead>
+          <tbody id="habitBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Rose Growth Bar -->
+      <div class="rose-bar-section">
+        <div class="rose-bar-header">
+          <div>
+            <div class="rose-bar-title">Your Rose is Blooming</div>
+            <div style="font-size:11px;color:var(--text-light);margin-top:4px;">Overall month completion</div>
+          </div>
+          <div class="rose-bar-pct" id="rosePercent">0<span>%</span></div>
+        </div>
+        <div class="rose-track">
+          <div class="rose-fill" id="roseFill" data-bloom="🌱" style="width:0%"></div>
+        </div>
+        <div class="rose-stages">
+          <span class="rose-stage">🌱 Seed</span>
+          <span class="rose-stage">🌿 Sprout</span>
+          <span class="rose-stage">🌷 Bud</span>
+          <span class="rose-stage">🌸 Bloom</span>
+          <span class="rose-stage">🌹 Radiant</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!--  PANEL 2: MOOD DIARY                       -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="panel" id="panel-mood">
+
+    <div class="section-card">
+      <div class="section-title">💗 Mood Diary</div>
+      <div class="section-sub">HOW DID YOU FEEL EACH DAY?</div>
+
+      <div class="grid-wrap">
+        <table class="habit-table" id="moodTable">
+          <thead>
+            <tr id="moodHeaderRow">
+              <th class="habit-name-col">Feeling</th>
+            </tr>
+          </thead>
+          <tbody id="moodBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!--  PANEL 3: ANALYTICS                        -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="panel" id="panel-analytics">
+
+    <!-- Magnetic Banner -->
+    <div class="magnetic-banner">
+      <div class="mag-left">
+        <div class="mag-eyebrow">MONTHLY DISCIPLINE STATUS</div>
+        <div class="mag-title" id="magTitle">Rising</div>
+      </div>
+      <div class="mag-right">
+        <div class="mag-status">MAGNETIC LEVEL</div>
+        <div class="mag-badge" id="magBadge">BUILDING</div>
+      </div>
+    </div>
+
+    <div class="analytics-grid">
+
+      <!-- Discipline Ring -->
+      <div class="metric-card">
+        <div class="metric-label">Overall Discipline Ring</div>
+        <div class="ring-wrap">
+          <svg class="ring-svg" width="120" height="120" viewBox="0 0 120 120">
+            <circle class="ring-bg" cx="60" cy="60" r="50" stroke-width="10"/>
+            <circle class="ring-track" cx="60" cy="60" r="50" stroke-width="10"
+              stroke="url(#ringGrad)"
+              stroke-dasharray="314"
+              stroke-dashoffset="314"
+              id="ringCircle"
+              transform="rotate(-90 60 60)"/>
+            <defs>
+              <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#f5c6cc"/>
+                <stop offset="100%" stop-color="#c97580"/>
+              </linearGradient>
+            </defs>
+            <text x="60" y="56" text-anchor="middle" class="ring-text-big" id="ringPctText">0%</text>
+            <text x="60" y="70" text-anchor="middle" class="ring-text-small">DISCIPLINE</text>
+          </svg>
+          <div class="ring-stats">
+            <div class="ring-stat">
+              <div class="ring-stat-label">LONGEST STREAK</div>
+              <div class="ring-stat-val accent" id="longestStreak">0 days</div>
+            </div>
+            <div class="ring-stat">
+              <div class="ring-stat-label">CURRENT STREAK</div>
+              <div class="ring-stat-val" id="currentStreak">0 days</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Status Pills -->
+      <div class="metric-card">
+        <div class="metric-label">Status Cards</div>
+        <div class="status-grid">
+          <div class="status-pill">
+            <div class="status-pill-label">Days Tracked</div>
+            <div class="status-pill-val" id="daysTracked">0</div>
+          </div>
+          <div class="status-pill">
+            <div class="status-pill-label">Perfect Days</div>
+            <div class="status-pill-val accent" id="perfectDays">0</div>
+          </div>
+          <div class="status-pill">
+            <div class="status-pill-label">Consistency</div>
+            <div class="status-pill-val" id="consistencyPct">0%</div>
+          </div>
+          <div class="status-pill">
+            <div class="status-pill-label">Magnetic Status</div>
+            <div class="status-pill-val magnetic" id="magneticStatus">Awakening</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Line Chart -->
+    <div class="section-card">
+      <div class="section-title">📈 30-Day Progress Flow</div>
+      <div class="section-sub">DAILY HABIT COMPLETION %</div>
+      <div style="position:relative;">
+        <svg class="chart-svg" height="160" id="progressChart">
+          <defs>
+            <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#e8a0a8" stop-opacity="0.6"/>
+              <stop offset="100%" stop-color="#f5c6cc" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="chart-tooltip" id="chartTooltip"></div>
+      </div>
+    </div>
+
+    <!-- Mood Summary -->
+    <div class="section-card">
+      <div class="section-title">💓 Mood Overview</div>
+      <div class="section-sub">THIS MONTH'S EMOTIONAL LANDSCAPE</div>
+      <div class="mood-summary" id="moodSummary"></div>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!--  PANEL 4: REFLECTION                       -->
+  <!-- ══════════════════════════════════════════ -->
+  <div class="panel" id="panel-reflect">
+
+    <div class="section-card">
+      <div class="section-title">🕯 Monthly Reflection</div>
+      <div class="section-sub">INNER WORK · GRATITUDE · GROWTH</div>
+
+      <div class="reflection-grid">
+        <div class="reflection-card">
+          <div class="refl-label">Top Mood Leader</div>
+          <div class="refl-prompt">What emotion showed up most for you this month?</div>
+          <textarea class="refl-input" id="refl1" placeholder="I felt most… when…"></textarea>
+        </div>
+        <div class="reflection-card">
+          <div class="refl-label">Your Support System</div>
+          <div class="refl-prompt">Who made you feel most supported during this reset?</div>
+          <textarea class="refl-input" id="refl2" placeholder="The person who showed up for me was…"></textarea>
+        </div>
+        <div class="reflection-card">
+          <div class="refl-label">Discipline Wins</div>
+          <div class="refl-prompt">Which habit are you most proud of building?</div>
+          <textarea class="refl-input" id="refl3" placeholder="I'm proud that I consistently…"></textarea>
+        </div>
+        <div class="reflection-card">
+          <div class="refl-label">Next Month's Intention</div>
+          <div class="refl-prompt">One word for how you want to feel next month?</div>
+          <textarea class="refl-input" id="refl4" placeholder="My word is…"></textarea>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <div class="footer-divider"></div>
+    ✦ you are becoming her ✦
+  </div>
+
+</div>
+<!-- /page -->
+
+<script src="script.js"></script>
+</body>
+</html>
